@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TN Election 2026: Prediction Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ======================== PAGE 1: WELCOME ======================== -->
+    <div id="page-welcome" class="glass-container page active">
+        <header>
+            <img src="banner.png" alt="Tamil Nadu Political Alliances Banner" class="banner-image">
+            <p class="tagline">🗳️ Predict the TN 2026 Election Results & prove your political IQ!</p>
+        </header>
+
+        <div class="input-group">
+            <label for="participant-name">Enter Your Name</label>
+            <input type="text" id="participant-name" placeholder="Name">
+        </div>
+
+        <div class="input-group">
+            <label for="native-district">Select Your Native District</label>
+            <select id="native-district">
+                <option value="" disabled selected>Select District</option>
+                <option value="Ariyalur">Ariyalur</option>
+                <option value="Chengalpattu">Chengalpattu</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Coimbatore">Coimbatore</option>
+                <option value="Cuddalore">Cuddalore</option>
+                <option value="Dharmapuri">Dharmapuri</option>
+                <option value="Dindigul">Dindigul</option>
+                <option value="Erode">Erode</option>
+                <option value="Kallakurichi">Kallakurichi</option>
+                <option value="Kancheepuram">Kancheepuram</option>
+                <option value="Kanyakumari">Kanyakumari</option>
+                <option value="Karur">Karur</option>
+                <option value="Krishnagiri">Krishnagiri</option>
+                <option value="Madurai">Madurai</option>
+                <option value="Mayiladuthurai">Mayiladuthurai</option>
+                <option value="Nagapattinam">Nagapattinam</option>
+                <option value="Namakkal">Namakkal</option>
+                <option value="Nilgiris">Nilgiris</option>
+                <option value="Perambalur">Perambalur</option>
+                <option value="Pudukkottai">Pudukkottai</option>
+                <option value="Ramanathapuram">Ramanathapuram</option>
+                <option value="Ranipet">Ranipet</option>
+                <option value="Salem">Salem</option>
+                <option value="Sivagangai">Sivagangai</option>
+                <option value="Tenkasi">Tenkasi</option>
+                <option value="Thanjavur">Thanjavur</option>
+                <option value="Theni">Theni</option>
+                <option value="Thoothukudi">Thoothukudi</option>
+                <option value="Tiruchirappalli">Tiruchirappalli</option>
+                <option value="Tirunelveli">Tirunelveli</option>
+                <option value="Tirupathur">Tirupathur</option>
+                <option value="Tiruppur">Tiruppur</option>
+                <option value="Tiruvallur">Tiruvallur</option>
+                <option value="Tiruvannamalai">Tiruvannamalai</option>
+                <option value="Tiruvarur">Tiruvarur</option>
+                <option value="Vellore">Vellore</option>
+                <option value="Viluppuram">Viluppuram</option>
+                <option value="Virudhunagar">Virudhunagar</option>
+            </select>
+            <p class="footnote">Note: Quiz will have specific queries respective to your native district.</p>
+        </div>
+
+        <button onclick="startGame()">Start the Game →</button>
+    </div>
+
+    <!-- ======================== PAGE 2: SEATS & VOTE SHARE ======================== -->
+    <div id="page-seats" class="glass-container page">
+
+        <div class="page-header">
+            <span class="step-badge">Step 1 of 2</span>
+            <h2>🪑 Seat & Vote Share Predictions</h2>
+        </div>
+
+        <h3 class="section-title">Political Alliances (Seats out of 234)</h3>
+        
+        <div class="prediction-grid">
+            <div class="grid-header">Major Fronts</div>
+            <div class="grid-header" style="text-align: center;">Seats Won</div>
+            
+            <div class="grid-item">1. DMK-led Front</div>
+            <div class="grid-item" style="justify-content: center;"><input type="number" id="dmk" class="grid-input" min="0" max="234"></div>
+            
+            <div class="grid-item">2. ADMK-led Front</div>
+            <div class="grid-item" style="justify-content: center;"><input type="number" id="admk" class="grid-input" min="0" max="234"></div>
+            
+            <div class="grid-item">3. TVK</div>
+            <div class="grid-item" style="justify-content: center;"><input type="number" id="tvk" class="grid-input" min="0" max="234"></div>
+            
+            <div class="grid-item">4. NTK</div>
+            <div class="grid-item" style="justify-content: center;"><input type="number" id="ntk-seats" class="grid-input" min="0" max="234"></div>
+        </div>
+
+        <h3 class="section-title">Individual Party Predictions (Seats)</h3>
+        
+        <div class="prediction-grid">
+            <div class="grid-header">Party (Front/Support)</div>
+            <div class="grid-header" style="text-align: center;">Seats Won</div>
+            
+            <div class="grid-item">5. BJP (ADMK front, max 29)</div>
+            <div class="grid-item" style="justify-content: center;"><input type="number" id="bjp-seats" class="grid-input" min="0" max="29"></div>
+            
+            <div class="grid-item">6. INC (DMK front, max 28)</div>
+            <div class="grid-item" style="justify-content: center;"><input type="number" id="inc-seats" class="grid-input" min="0" max="28"></div>
+            
+            <div class="grid-item">7. PMK (ADMK front, max 18)</div>
+            <div class="grid-item" style="justify-content: center;"><input type="number" id="pmk-seats" class="grid-input" min="0" max="18"></div>
+        </div>
+
+        <h3 class="section-title">📊 Vote Share Predictions (%)</h3>
+        
+        <div class="vote-share-container">
+            <div class="vote-card">
+                <label for="dmk-pct">DMK Front</label>
+                <input type="number" id="dmk-pct" min="0" max="100" step="0.1">
+            </div>
+            <div class="vote-card">
+                <label for="admk-pct">ADMK Front</label>
+                <input type="number" id="admk-pct" min="0" max="100" step="0.1">
+            </div>
+            <div class="vote-card">
+                <label for="tvk-pct">TVK Front</label>
+                <input type="number" id="tvk-pct" min="0" max="100" step="0.1">
+            </div>
+            <div class="vote-card">
+                <label for="ntk-pct">NTK</label>
+                <input type="number" id="ntk-pct" min="0" max="100" step="0.1">
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="secondary-btn" onclick="goToPage('page-welcome')">← Back</button>
+            <button onclick="goToPageSeatsNext()">Next →</button>
+        </div>
+    </div>
+
+    <!-- ======================== PAGE 3: CONSTITUENCY & OUTCOME ======================== -->
+    <div id="page-constituency" class="glass-container page">
+
+        <div class="page-header">
+            <span class="step-badge">Step 2 of 2</span>
+            <h2>🏛️ Constituency & Final Outcome</h2>
+        </div>
+
+        <h3 class="section-title">Key Constituency Predictions</h3>
+        <p class="hint">For each leader, predict whether they will Win or Lose and by what vote margin.</p>
+
+        <div class="constituency-card">
+            <p class="leader-name">8. Udhayanidhi Stalin — Chepauk (DMK)</p>
+            <div class="constituency-row">
+                <select id="udhayanidhi-result"><option value="" disabled selected>Win / Lose?</option><option value="W">Win</option><option value="L">Lose</option></select>
+                <select id="udhayanidhi-margin">
+                    <option value="" disabled selected>Vote margin?</option>
+                    <option value="0-3000">0 to 3000</option>
+                    <option value="3001-8000">3001 to 8000</option>
+                    <option value="8001-17000">8001 to 17000</option>
+                    <option value="17001+">17001 and above</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="constituency-card">
+            <p class="leader-name">9. Actor Vijay (TVK)</p>
+            <div class="constituency-row">
+                <select id="vijay-result"><option value="" disabled selected>Win / Lose?</option><option value="W">Win</option><option value="L">Lose</option></select>
+                <select id="vijay-margin">
+                    <option value="" disabled selected>Vote margin?</option>
+                    <option value="0-3000">0 to 3000</option>
+                    <option value="3001-8000">3001 to 8000</option>
+                    <option value="8001-17000">8001 to 17000</option>
+                    <option value="17001+">17001 and above</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="constituency-card">
+            <p class="leader-name">10. Seeman (NTK)</p>
+            <div class="constituency-row">
+                <select id="seeman-result"><option value="" disabled selected>Win / Lose?</option><option value="W">Win</option><option value="L">Lose</option></select>
+                <select id="seeman-margin">
+                    <option value="" disabled selected>Vote margin?</option>
+                    <option value="0-3000">0 to 3000</option>
+                    <option value="3001-8000">3001 to 8000</option>
+                    <option value="8001-17000">8001 to 17000</option>
+                    <option value="17001+">17001 and above</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="constituency-card">
+            <p class="leader-name">11. Nainar Nagendiran (BJP)</p>
+            <div class="constituency-row">
+                <select id="nainar-result"><option value="" disabled selected>Win / Lose?</option><option value="W">Win</option><option value="L">Lose</option></select>
+                <select id="nainar-margin">
+                    <option value="" disabled selected>Vote margin?</option>
+                    <option value="0-3000">0 to 3000</option>
+                    <option value="3001-8000">3001 to 8000</option>
+                    <option value="8001-17000">8001 to 17000</option>
+                    <option value="17001+">17001 and above</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="constituency-card">
+            <p class="leader-name">12. Premalatha Vijayakanth (DMDK)</p>
+            <div class="constituency-row">
+                <select id="premalatha-result"><option value="" disabled selected>Win / Lose?</option><option value="W">Win</option><option value="L">Lose</option></select>
+                <select id="premalatha-margin">
+                    <option value="" disabled selected>Vote margin?</option>
+                    <option value="0-3000">0 to 3000</option>
+                    <option value="3001-8000">3001 to 8000</option>
+                    <option value="8001-17000">8001 to 17000</option>
+                    <option value="17001+">17001 and above</option>
+                </select>
+            </div>
+        </div>
+
+        <h3 class="section-title">📍 District Specific Predictions</h3>
+        <p class="hint">Questions tailored to your native district: <span id="display-district"></span></p>
+        
+        <div id="district-questions-container">
+            <!-- Dynamic questions will be injected here -->
+        </div>
+
+        <h3 class="section-title">👑 Final Outcome</h3>
+
+        <div class="input-group">
+            <label for="own-majority">13. Any single Party/Front can form the government on its own (118+ seats)?</label>
+            <select id="own-majority">
+                <option value="" disabled selected>Select Yes/No</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="secondary-btn" onclick="goToPage('page-seats')">← Back</button>
+            <button onclick="goToReview()">Review my predictions →</button>
+        </div>
+    </div>
+
+    <!-- ======================== PAGE 4: REVIEW ======================== -->
+    <div id="page-review" class="glass-container page">
+        <div class="page-header">
+            <span class="step-badge">Final Step</span>
+            <h2>🔍 Review Your Predictions</h2>
+        </div>
+        
+        <p class="hint">Check your predictions below. Name and District are fixed from the first page.</p>
+
+        <div class="review-tables-container" id="review-tables">
+            <!-- Tables will be injected here -->
+        </div>
+
+        <div class="nav-buttons" style="margin-top: 2rem;">
+            <button class="secondary-btn" onclick="goToPage('page-constituency')">← Edit Predictions</button>
+            <button onclick="submitQuiz()">Submit the predictions ✅</button>
+        </div>
+    </div>
+
+    <!-- ======================== PAGE 5: THANK YOU ======================== -->
+    <div id="page-thankyou" class="glass-container page">
+        <div class="thankyou-content">
+            <div class="thankyou-icon">✅</div>
+            <h2>Thank You, <span id="thankyou-name"></span>!</h2>
+            <p class="thankyou-message">Your predictions have been saved successfully (locally). Prove your political IQ!</p>
+            <div class="thankyou-summary">
+                <h4>📋 Your Prediction Summary</h4>
+                <div id="prediction-summary-tables" class="review-tables-container"></div>
+            </div>
+            <button class="secondary-btn" onclick="playAgain()">🔄 New Participant</button>
+        </div>
+    </div>
+
+    <!-- Firebase SDK (v9 compat CDN) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
